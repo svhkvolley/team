@@ -1,1 +1,98 @@
 
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://sxbpphkwfncnblxglqbv.supabase.co; form-action 'none'; base-uri 'none'">
+<title>SVHK Admin-Verbindungstest</title>
+<style>
+*{box-sizing:border-box}
+body{background:#121923;color:white;font:16px system-ui;padding:24px}
+main{max-width:450px;margin:auto}
+input,button{display:block;width:100%;padding:14px;margin:12px 0;border-radius:10px;font-size:16px}
+input{border:1px solid #aaa}
+button{background:#e5c46e;border:0;font-weight:bold}
+#result{white-space:pre-wrap;line-height:1.8}
+</style>
+</head>
+<body>
+<main>
+<h1>🏐 SVHK Volleyball</h1>
+<h2>Admin-Verbindungstest</h2>
+<p>Verbindung zur bestehenden Datenbank prüfen.</p>
+<form id="login">
+<input id="email" type="email" placeholder="E-Mail" autocomplete="username" required>
+<input id="pw" type="password" placeholder="Passwort" autocomplete="current-password" required>
+<button id="btn">Verbindung testen</button>
+</form>
+<div id="result" role="status"></div>
+</main>
+<script>
+const url="https://sxbpphkwfncnblxglqbv.supabase.co";
+const key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4YnBwaGt3Zm5jbmJseGdscWJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1OTY5MTksImV4cCI6MjA5MjE3MjkxOX0.mYseooPePUfoW1cllP77XLSGTCps4DtpnJt20y1Wcys";
+const el=id=>document.getElementById(id);
+async function request(path,token,options={}){
+const r=await fetch(url+path,{
+...options,cache:"no-store",
+headers:{
+apikey:key,
+Authorization:"Bearer "+(token||key),
+"Content-Type":"application/json"
+}});
+if(!r.ok)throw new Error("HTTP "+r.status);
+return r.status===204?null:r.json();
+}
+el("login").onsubmit=async e=>{
+e.preventDefault();
+el("btn").disabled=true;
+el("result").textContent="";
+let token=null;
+let stage="Anmeldung";
+const show=t=>el("result").textContent+=t+"\n";
+try{
+const password=el("pw").value;
+el("pw").value="";
+const a=await request("/auth/v1/token?grant_type=password",null,{
+method:"POST",
+body:JSON.stringify({
+email:el("email").value.trim(),password
+})});
+token=a.access_token;
+if(!token)throw new Error("Keine Sitzung");
+show("✅ Anmeldung erfolgreich");
+stage="Adminrechte";
+const account=await request("/rest/v1/svhk_accounts?select=role,status&user_id=eq."+encodeURIComponent(a.user.id),token);
+if(!account.some(x=>x.role==="admin"&&x.status==="approved"))
+throw new Error("Keine Adminfreigabe");
+show("✅ Adminrechte bestätigt");
+stage="Vereinsdaten";
+const data=await request("/rest/v1/app_state?select=id&id=eq.main",token);
+if(data.length!==1)throw new Error("Datensatz fehlt");
+show("✅ Vereinsdaten erreichbar");
+stage="Fotospeicher";
+await request("/storage/v1/object/list/Photos",token,{
+method:"POST",
+body:JSON.stringify({prefix:"",limit:1,offset:0})
+});
+show("✅ Fotospeicher erreichbar");
+show("🎉 Verbindungstest erfolgreich!");
+}catch(err){
+show("❌ "+stage+": "+err.message);
+}finally{
+if(token){
+try{
+await request("/auth/v1/logout?scope=local",token,{method:"POST"});
+}catch{}
+}
+token=null;
+el("pw").value="";
+el("btn").disabled=false;
+}
+};
+</script>
+</body>
+</html>
