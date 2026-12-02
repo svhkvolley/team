@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVHK CONNECT | Push</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:16px/1.5 system-ui,sans-serif}
+header{background:#10243e;color:white;padding:16px;display:flex;align-items:center;gap:12px}
+header img{width:48px}
+main{max-width:560px;margin:auto;padding:18px}
+section{border:1px solid #bbc8d5;padding:16px;border-radius:12px;margin:12px 0}
+label{display:block;font-weight:bold;margin-top:12px}
+input,button{font:inherit;width:100%;padding:12px;border:1px solid #10243e;border-radius:8px;margin:6px 0}
+button{background:#f6cb45;color:#111;font-weight:bold}
+.secondary{background:#10243e;color:white}
+button:disabled{opacity:.5}
+#notice{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#edf2f8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<img src="logo-svhk.png" alt="SVHK">
+<b>SVHK CONNECT</b>
+</header>
+<main>
+<h1>Push-Nachrichten einrichten</h1>
+<p>Geschützter Funktionstest für die Sektionsleitung.</p>
+
+<section id="signin">
+<form id="login">
+<label for="email">Admin-E-Mail</label>
+<input id="email" type="email" required autocomplete="username">
+<label for="password">Passwort</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button>Als Admin anmelden</button>
+</form>
+</section>
+
+<section id="setup" hidden>
+<label for="key">Öffentlicher VAPID-Schlüssel</label>
+<input id="key" autocomplete="off" spellcheck="false" autocapitalize="none">
+<p>Bitte nur den öffentlichen Schlüssel einfügen.</p>
+<button id="enable" disabled>1. Push aktivieren</button>
+<button id="send" class="secondary" disabled>2. Testnachricht senden</button>
+<button id="disable" class="secondary" disabled>Push deaktivieren</button>
+<button id="logout" class="secondary">Abmelden</button>
+</section>
+
+<p id="notice" role="status">Bitte anmelden.</p>
+</main>
+
+<script>
+'use strict';
+
+const BASE='https://sxbpphkwfncnblxglqbv.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4YnBwaGt3Zm5jbmJseGdscWJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1OTY5MTksImV4cCI6MjA5MjE3MjkxOX0.mYseooPePUfoW1cllP77XLSGTCps4DtpnJt20y1Wcys';
+
+const $=id=>document.getElementById(id);
+let token=null,uid=null,reg=null;
+let registered=false,busy=false;
+
+const msg=s=>$('notice').textContent=s;
+
+function buttons(){
+  $('enable').disabled=busy||!token||!reg;
+  $('send').disabled=busy||!token||!registered;
+  $('disable').disabled=busy||!token||!reg;
+  $('logout').disabled=busy;
+  $('login').querySelector('button').disabled=busy;
+}
+
+async function run(fn){
+  if(busy)return;
+  busy=true;
+  buttons();
+  try{await fn()}
+  catch(e){msg('Hinweis: '+e.message)}
+  finally{busy=false;buttons()}
+}
+
+async function api(path,method='GET',body,prefer){
+  const headers={
+    apikey:KEY,
+    Authorization:'Bearer '+(token||KEY)
+  };
+  if(body!==undefined)
+    headers['Content-Type']='application/json';
+  if(prefer)headers.Prefer=prefer;
+
+  const r=await fetch(BASE+path,{
+    method,headers,
+    body:body===undefined?undefined:JSON.stringify(body),
+    cache:'no-store',
+    referrerPolicy:'no-referrer'
+  });
+
+  let d;
+  try{d=await r.json()}catch{}
+  if(!r.ok)throw Error(
+    'HTTP '+r.status+': '+
+    (d?.msg||d?.message||d?.error_description||d?.error||'Anfrage fehlgeschlagen')
+  );
+  return d;
+}
+
+function decode(s){
+  const a=Uint8Array.from(
+    atob(s.replace(/-/g,'+').replace(/_/g,'/')
+      .padEnd(Math.ceil(s.length/4)*4,'=')),
+    c=>c.charCodeAt(0)
+  );
+  if(a.length!==65||a[0]!==4)
+    throw Error('Öffentlicher Schlüssel ungültig.');
+  return a;
+}
+
+function endpointQuery(e){
+  return '/rest/v1/connect_push_subscriptions?endpoint=eq.'+
+    encodeURIComponent(e);
+}
+
+async function worker(){
+  if(!('serviceWorker'in navigator)||
+     !('PushManager'in window)||
+     !('Notification'in window))
+    throw Error('Bitte direkt in Chrome öffnen.');
+
+  const r=await navigator.serviceWorker.register(
+    './connect-push-sw.js',
+    {scope:'./connect-push-test.html',updateViaCache:'none'}
+  );
+  for(let i=0;i<100&&!r.active;i++)
+    await new Promise(resolve=>setTimeout(resolve,150));
+
+  if(!r.active)
+    throw Error('Service Worker noch nicht aktiv. Seite neu laden.');
+
+  return r;
+}
+
+$('login').addEventListener('submit',e=>{
+  e.preventDefault();
+  const password=$('password').value;
+  $('password').value='';
+
+  run(async()=>{
+    token=null;
+    registered=false;
+
+    try{
+      const a=await api(
+        '/auth/v1/token?grant_type=password',
+        'POST',
+        {email:$('email').value.trim(),password}
+      );
+      token=a.access_token;
+      uid=a.user.id;
+
+      const roles=await api(
+        '/rest/v1/svhk_accounts?select=role,status&user_id=eq.'+
+        encodeURIComponent(uid)
+      );
+
+      if(!roles.some(x=>x.role==='admin'&&x.status==='approved'))
+        throw Error('Adminzugang erforderlich.');
+    }catch(e){
+      token=null;
+      uid=null;
+      throw e;
+    }
+
+    $('signin').hidden=true;
+    $('setup').hidden=false;
+    msg('Admin-Anmeldung erfolgreich.');
+
+    reg=await worker();
+    const sub=await reg.pushManager.getSubscription();
+
+    if(sub){
+      const rows=await api(
+        endpointQuery(sub.endpoint)+'&select=endpoint'
+      );
+      registered=rows.length===1;
+    }
+
+    msg(registered
+      ?'Gerät bereits registriert. Testnachricht senden.'
+      :'Öffentlichen Schlüssel einfügen und Push aktivieren.');
+  });
+});
+
+$('enable').onclick=()=>run(async()=>{
+  const key=decode($('key').value.trim());
+  const permission=await Notification.requestPermission();
+
+  if(permission!=='granted')
+    throw Error('Benachrichtigungen bitte erlauben.');
+
+  let sub=await reg.pushManager.getSubscription();
+
+  if(sub){
+    const existing=new Uint8Array(
+      sub.options.applicationServerKey||[]
+    );
+    if(existing.length!==key.length||
+      existing.some((v,i)=>v!==key[i]))
+      throw Error('Bitte zuerst Push deaktivieren.');
+  }else{
+    sub=await reg.pushManager.subscribe({
+      userVisibleOnly:true,
+      applicationServerKey:key
+    });
+  }
+
+  const j=sub.toJSON();
+  const endpoint=new URL(j.endpoint);
+
+  if(endpoint.origin!=='https://fcm.googleapis.com'||
+     !endpoint.pathname.startsWith('/fcm/send/'))
+    throw Error('Push-Anbieter noch nicht unterstützt.');
+
+  const data={
+    p256dh:j.keys.p256dh,
+    auth_secret:j.keys.auth
+  };
+
+  const rows=await api(
+    endpointQuery(j.endpoint)+'&select=endpoint'
+  );
+
+  if(rows.length){
+    await api(endpointQuery(j.endpoint),'PATCH',
+      data,'return=minimal');
+  }else{
+    await api('/rest/v1/connect_push_subscriptions','POST',
+      {endpoint:j.endpoint,...data},'return=minimal');
+  }
+
+  registered=true;
+  msg('Gerät erfolgreich registriert. Jetzt Testnachricht senden.');
+});
+
+$('send').onclick=()=>run(async()=>{
+  const d=await api('/functions/v1/connect-push','POST',{});
+  msg('Versand-Ergebnis: '+d.sent+' angenommen, '+
+      d.failed+' fehlgeschlagen, '+d.devices+' Gerät(e).');
+});
+
+$('disable').onclick=()=>run(async()=>{
+  const sub=await reg.pushManager.getSubscription();
+
+  if(sub){
+    await api(endpointQuery(sub.endpoint),
+      'DELETE',undefined,'return=minimal');
+    await sub.unsubscribe();
+  }
+
+  registered=false;
+  msg('Push-Anmeldung entfernt.');
+});
+
+$('logout').onclick=()=>run(async()=>{
+  token=null;
+  uid=null;
+  registered=false;
+  $('setup').hidden=true;
+  $('signin').hidden=false;
+  msg('Abgemeldet. Push bleibt bis zur Deaktivierung aktiv.');
+});
+</script>
+</body>
+</html>
