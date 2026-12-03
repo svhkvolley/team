@@ -10,7 +10,7 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL('./connect-integration-v7.html', self.location.href).href;
+  const url = new URL('./connect-integration-v8.html?open=notices', self.location.href).href;
   e.waitUntil((async () => {
     const clients = await self.clients.matchAll({type:'window', includeUncontrolled:true});
     const client = clients.find(c => c.url === url);
