@@ -1,20 +1,14 @@
-self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('push', e => {
-  let p = {}; try { p = e.data?.json() || {}; } catch {}
-  const root = new URL('./', self.location.href);
-  e.waitUntil(self.registration.showNotification('SVHK CONNECT', {
-    body: typeof p.body === 'string' ? p.body.slice(0,200) : 'Neue Benachrichtigung',
-    icon: new URL('icon-192.png',root).href, badge: new URL('icon-192.png',root).href
-  }));
+// Preserve the existing registration scope and subscriptions. Never show private text on the lock screen.
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{
+ const root=new URL('./',self.location.href);
+ e.waitUntil((async()=>{
+  await self.registration.showNotification('SVHK CONNECT',{body:'Es gibt etwas Neues für dich. Öffne SVHK CONNECT.',icon:new URL('icon-192.png',root).href,badge:new URL('icon-192.png',root).href});
+  if(self.navigator?.setAppBadge){try{await self.navigator.setAppBadge()}catch{}}
+ })());
 });
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  const url = new URL('./connect-integration-v8.html?open=notices', self.location.href).href;
-  e.waitUntil((async () => {
-    const clients = await self.clients.matchAll({type:'window', includeUncontrolled:true});
-    const client = clients.find(c => c.url === url);
-    if (client) return client.focus();
-    return self.clients.openWindow(url);
-  })());
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();const url=new URL('./connect-app.html?open=notices',self.location.href).href;
+ e.waitUntil((async()=>{const list=await self.clients.matchAll({type:'window',includeUncontrolled:true}),client=list.find(c=>new URL(c.url).pathname===new URL(url).pathname);if(client){try{await client.navigate(url)}catch{}return client.focus()}return self.clients.openWindow(url)})());
 });

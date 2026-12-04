@@ -1,0 +1,16 @@
+{
+  "id": "./connect-app.html",
+  "name": "SVHK CONNECT",
+  "short_name": "SVHK",
+  "description": "Volleyball beim SV Hanseklinikum Stralsund",
+  "lang": "de",
+  "start_url": "./connect-app.html",
+  "scope": "./connect-app.html",
+  "display": "standalone",
+  "theme_color": "#10243e",
+  "background_color": "#f3f5f8",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
