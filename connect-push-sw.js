@@ -4,7 +4,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>{
  const root=new URL('./',self.location.href);
  e.waitUntil((async()=>{
-  await self.registration.showNotification('SVHK CONNECT',{body:'Es gibt etwas Neues für dich. Öffne SVHK CONNECT.',icon:new URL('icon-192.png',root).href,badge:new URL('icon-192.png',root).href});
+  let data={};try{data=e.data?.json()||{}}catch{};await self.registration.showNotification('SVHK CONNECT',{body:data.test?'Dies ist deine Push-Testnachricht.':'Es gibt etwas Neues für dich. Öffne SVHK CONNECT.',icon:new URL('icon-192.png',root).href,badge:new URL('icon-192.png',root).href});
   if(self.navigator?.setAppBadge){try{await self.navigator.setAppBadge()}catch{}}
  })());
 });
