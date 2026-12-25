@@ -15,6 +15,7 @@ async function manifest(request){
       const src=BASE+'/storage/v1/object/public/connect-public/'+c.app_icon_path;
       m.icons=[{src,sizes:'512x512',type:'image/png',purpose:'any'}];
       if(typeof c.app_icon_path_192==='string'&&/^editorial\/gallery\/app-icon-[0-9a-f-]+\.png$/i.test(c.app_icon_path_192))m.icons.unshift({src:BASE+'/storage/v1/object/public/connect-public/'+c.app_icon_path_192,sizes:'192x192',type:'image/png',purpose:'any'});
+      else m.icons.unshift({src:'./icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'});
     }
     return new Response(JSON.stringify(m),{headers:{'Content-Type':'application/manifest+json','Cache-Control':'no-store'}});
   }catch{return fallback;}
