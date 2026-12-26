@@ -12,7 +12,7 @@ try {
  const groups=await page.evaluate(()=>[...document.querySelectorAll('table')].map(t=>{
   const label=t.getAttribute('aria-labelledby'),h=label&&document.getElementById(label);
   const title=(h?.textContent||t.getAttribute('aria-label')||t.parentElement.querySelector('h2')?.textContent||'').trim();
-  const raw=[...t.querySelectorAll('tbody tr')].map(r=>[...r.querySelectorAll('td')].map(c=>c.textContent.trim().replace(/\s+/g,' '))).filter(r=>r.length===11);
+  const raw=[...t.querySelectorAll('tbody tr')].map(r=>[...r.querySelectorAll('td')].map(c=>c.textContent.trim().replace(/\s+/g,' '))).filter(r=>r.length>=11 && /^\d+\.?$/.test(r[0]));
   return {name:title.replace('Playoffs for 1st place','Platzierungsrunde 1–6').replace('Playoffs for 7th place','Platzierungsrunde 7–12').replace('Group','Gruppe'),start_rank:Number.parseInt(raw[0]?.[0])||1,rows:raw.map(r=>[r[1],r[2],r[3],r[4],r[5],r[6],r[8],r[10]])};
  }).filter(g=>g.rows.length&&g.name));
  if(!groups.length||groups.some(g=>g.rows.some(r=>!r[0]||!/^\d+$/.test(r[1])||!/^\d+\s*:\s*\d+$/.test(r[5]))))throw Error('Unerwartete Tabellenstruktur – alter Datenstand bleibt bestehen.');
