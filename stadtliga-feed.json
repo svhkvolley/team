@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": "2026/2027",
-  "capturedAt": "2026-12-26T19:24:55.978452+00:00",
+  "capturedAt": "2026-12-26T19:34:12.866Z",
   "source": "https://stadtliga-stralsund.de/",
   "groups": [
     {
@@ -10,63 +10,63 @@
       "rows": [
         [
           "SV Abtshagen",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "VC Favoriten",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "HSA",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "VC Youngsters",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "Los Pelotazos",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "Hugos",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ]
       ]
     },
@@ -76,63 +76,63 @@
       "rows": [
         [
           "Ocean Aces",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "SVHK 4",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "WSG",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "PSV I",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "Block Party",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ],
         [
           "Barth",
-          0,
-          0,
-          0,
-          0,
-          "0:0",
-          "0:0",
-          0
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
         ]
       ]
     },
@@ -142,63 +142,63 @@
       "rows": [
         [
           "SV Abtshagen",
-          5,
-          4,
-          0,
-          1,
-          "13:4",
-          "398:340",
-          12
+          "5",
+          "4",
+          "0",
+          "1",
+          "13 : 4",
+          "398 : 340",
+          "12"
         ],
         [
           "VC Youngsters",
-          5,
-          4,
-          0,
-          1,
-          "14:6",
-          "463:371",
-          12
+          "5",
+          "4",
+          "0",
+          "1",
+          "14 : 6",
+          "463 : 371",
+          "12"
         ],
         [
           "HSA",
-          5,
-          4,
-          0,
-          1,
-          "12:5",
-          "393:337",
-          11
+          "5",
+          "4",
+          "0",
+          "1",
+          "12 : 5",
+          "393 : 337",
+          "11"
         ],
         [
           "SVHK 4",
-          4,
-          1,
-          0,
-          3,
-          "5:11",
-          "292:348",
-          3
+          "4",
+          "1",
+          "0",
+          "3",
+          "5 : 11",
+          "292 : 348",
+          "3"
         ],
         [
           "PSV I",
-          4,
-          1,
-          0,
-          3,
-          "3:10",
-          "252:318",
-          3
+          "4",
+          "1",
+          "0",
+          "3",
+          "3 : 10",
+          "252 : 318",
+          "3"
         ],
         [
           "WSG",
-          5,
-          0,
-          0,
-          5,
-          "4:15",
-          "375:459",
-          1
+          "5",
+          "0",
+          "0",
+          "5",
+          "4 : 15",
+          "375 : 459",
+          "1"
         ]
       ]
     },
@@ -208,76 +208,120 @@
       "rows": [
         [
           "Hugos",
-          5,
-          4,
-          1,
-          0,
-          "14:2",
-          "404:237",
-          13.5
+          "5",
+          "4",
+          "1",
+          "0",
+          "14 : 2",
+          "404 : 237",
+          "13.5"
         ],
         [
           "VC Favoriten",
-          5,
-          4,
-          1,
-          0,
-          "14:2",
-          "397:283",
-          13.5
+          "5",
+          "4",
+          "1",
+          "0",
+          "14 : 2",
+          "397 : 283",
+          "13.5"
         ],
         [
           "Los Pelotazos",
-          5,
-          3,
-          0,
-          2,
-          "9:7",
-          "341:331",
-          9
+          "5",
+          "3",
+          "0",
+          "2",
+          "9 : 7",
+          "341 : 331",
+          "9"
         ],
         [
           "Block Party",
-          5,
-          2,
-          0,
-          3,
-          "7:10",
-          "356:355",
-          6
+          "5",
+          "2",
+          "0",
+          "3",
+          "7 : 10",
+          "356 : 355",
+          "6"
         ],
         [
           "Ocean Aces",
-          5,
-          1,
-          0,
-          4,
-          "4:12",
-          "249:373",
-          3
+          "5",
+          "1",
+          "0",
+          "4",
+          "4 : 12",
+          "249 : 373",
+          "3"
         ],
         [
           "Barth",
-          5,
-          0,
-          0,
-          5,
-          "0:15",
-          "207:375",
-          0
+          "5",
+          "0",
+          "0",
+          "5",
+          "0 : 15",
+          "207 : 375",
+          "0"
         ]
       ]
     }
   ],
   "matches": [
     {
-      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-hugos",
-      "home": "Ocean Aces",
-      "away": "Hugos",
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-hsa",
+      "home": "WSG",
+      "away": "HSA",
+      "score": "0:3",
+      "sets": [
+        "18:25",
+        "27:29",
+        "19:25"
+      ],
+      "homeMvp": [
+        "Gloria",
+        "Dirk"
+      ],
+      "awayMvp": [
+        "Johanna",
+        "Kai"
+      ],
       "month": "2026-09",
       "date": "",
       "time": "",
       "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-sv-abtshagen",
+      "home": "PSV I",
+      "away": "SV Abtshagen",
+      "score": "0:3",
+      "sets": [
+        "20:25",
+        "23:25",
+        "19:25"
+      ],
+      "homeMvp": [
+        "Kerstin",
+        "Stefan"
+      ],
+      "awayMvp": [
+        "Anja",
+        "Justin"
+      ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-hugos",
+      "home": "Ocean Aces",
+      "away": "Hugos",
       "score": "0:3",
       "sets": [
         "10:25",
@@ -292,16 +336,40 @@
         "Rica",
         "Martin"
       ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-sv-barth",
+      "home": "VC Favoriten",
+      "away": "Barth",
+      "score": "3:0",
+      "sets": [
+        "25:9",
+        "25:12",
+        "25:11"
+      ],
+      "homeMvp": [
+        "Leah",
+        "Justus"
+      ],
+      "awayMvp": [
+        "Ida",
+        "Mavin"
+      ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-vc-youngsters",
       "home": "SVHK 4",
       "away": "VC Youngsters",
-      "month": "2026-09",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "2:3",
       "sets": [
         "25:20",
@@ -318,16 +386,16 @@
         "Vanessa",
         "Kendrik"
       ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelatazos-vs-block-party",
       "home": "Los Pelotazos",
       "away": "Block Party",
-      "month": "2026-09",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "3:1",
       "sets": [
         "25:23",
@@ -343,16 +411,16 @@
         "Cindy",
         "Rene"
       ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-los-pelotazos",
       "home": "Ocean Aces",
       "away": "Los Pelotazos",
-      "month": "2026-09",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "0:3",
       "sets": [
         "20:25",
@@ -360,23 +428,72 @@
         "16:25"
       ],
       "homeMvp": [
-        "Mina M",
+        "Mina",
         "Mathis"
       ],
       "awayMvp": [
         "Anouk",
         "Piet"
       ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/block-party-vs-sv-barth",
+      "home": "Block Party",
+      "away": "Barth",
+      "score": "3:0",
+      "sets": [
+        "25:12",
+        "25:23",
+        "25:16"
+      ],
+      "homeMvp": [
+        "Cindy",
+        "Rene"
+      ],
+      "awayMvp": [
+        "Nina",
+        "Curtis"
+      ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-hugos",
+      "home": "VC Favoriten",
+      "away": "Hugos",
+      "score": "2:2",
+      "sets": [
+        "17:25",
+        "35:33",
+        "20:25",
+        "25:19"
+      ],
+      "homeMvp": [
+        "Leah",
+        "Florian"
+      ],
+      "awayMvp": [
+        "Rica",
+        "Martin"
+      ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-hsa",
       "home": "SVHK 4",
       "away": "HSA",
-      "month": "2026-09",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "0:3",
       "sets": [
         "9:25",
@@ -391,16 +508,40 @@
         "Andi",
         "Höppi"
       ],
+      "month": "2026-09",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-youngsters-vs-psv-i",
+      "home": "VC Youngsters",
+      "away": "PSV I",
+      "score": "3:0",
+      "sets": [
+        "25:16",
+        "25:19",
+        "25:11"
+      ],
+      "homeMvp": [
+        "Eni",
+        "Mattes"
+      ],
+      "awayMvp": [
+        "Kerstin",
+        "Stefan"
+      ],
+      "month": "2026-10",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-wsg",
       "home": "SVHK 4",
       "away": "WSG",
-      "month": "2026-10",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "3:2",
       "sets": [
         "21:25",
@@ -414,19 +555,91 @@
         "Marcello"
       ],
       "awayMvp": [
-        "Janin J",
+        "Janin",
         "Dirk"
       ],
+      "month": "2026-10",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-psv-i",
+      "home": "HSA",
+      "away": "PSV I",
+      "score": "3:0",
+      "sets": [
+        "25:13",
+        "25:21",
+        "25:12"
+      ],
+      "homeMvp": [
+        "Johanna",
+        "Conrad"
+      ],
+      "awayMvp": [
+        "Kerstin",
+        "Stefan"
+      ],
+      "month": "2026-10",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/block-party-vs-hugos",
+      "home": "Block Party",
+      "away": "Hugos",
+      "score": "0:3",
+      "sets": [
+        "12:25",
+        "11:25",
+        "19:25"
+      ],
+      "homeMvp": [
+        "Cindy",
+        "Tom"
+      ],
+      "awayMvp": [
+        "Caro",
+        "Tilo"
+      ],
+      "month": "2026-10",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-block-party",
+      "home": "VC Favoriten",
+      "away": "Block Party",
+      "score": "3:0",
+      "sets": [
+        "25:17",
+        "25:21",
+        "25:19"
+      ],
+      "homeMvp": [
+        "Tini",
+        "Leschi"
+      ],
+      "awayMvp": [
+        "Cindy",
+        "Tom"
+      ],
+      "month": "2026-11",
+      "date": "2026-11-02",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-sv-barth",
       "home": "Los Pelotazos",
       "away": "Barth",
-      "month": "2026-11",
-      "date": "2026-11-06",
-      "time": "",
-      "location": "",
       "score": "3:0",
       "sets": [
         "25:18",
@@ -438,19 +651,19 @@
         "Polty"
       ],
       "awayMvp": [
-        "Franziska F",
+        "Franziska",
         "Curtis"
       ],
+      "month": "2026-11",
+      "date": "2026-11-06",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-sv-barth",
       "home": "Ocean Aces",
       "away": "Barth",
-      "month": "2026-11",
-      "date": "2026-11-09",
-      "time": "",
-      "location": "",
       "score": "3:0",
       "sets": [
         "25:14",
@@ -462,19 +675,44 @@
         "Alex"
       ],
       "awayMvp": [
-        "Lara L",
-        "Hannes H"
+        "Lara",
+        "Hannes"
       ],
+      "month": "2026-11",
+      "date": "2026-11-09",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-sv-abtshagen",
+      "home": "WSG",
+      "away": "SV Abtshagen",
+      "score": "1:3",
+      "sets": [
+        "25:20",
+        "15:25",
+        "15:25",
+        "12:25"
+      ],
+      "homeMvp": [
+        "Gloria",
+        "Andre"
+      ],
+      "awayMvp": [
+        "Anja",
+        "Henry"
+      ],
+      "month": "2026-11",
+      "date": "2026-11-16",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-hugos",
       "home": "Los Pelotazos",
       "away": "Hugos",
-      "month": "2026-11",
-      "date": "2026-11-16",
-      "time": "",
-      "location": "",
       "score": "0:3",
       "sets": [
         "9:25",
@@ -489,16 +727,116 @@
         "Rica",
         "Dirk"
       ],
+      "month": "2026-11",
+      "date": "2026-11-16",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-hsa",
+      "home": "SV Abtshagen",
+      "away": "HSA",
+      "score": "3:0",
+      "sets": [
+        "25:19",
+        "25:22",
+        "25:19"
+      ],
+      "homeMvp": [
+        "Anja",
+        "Henry"
+      ],
+      "awayMvp": [
+        "Johanna",
+        "Höppi"
+      ],
+      "month": "2026-11",
+      "date": "2026-11-19",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-youngsters-vs-sv-abtshagen",
+      "home": "VC Youngsters",
+      "away": "SV Abtshagen",
+      "score": "3:1",
+      "sets": [
+        "25:17",
+        "25:27",
+        "25:14",
+        "25:20"
+      ],
+      "homeMvp": [
+        "Eni",
+        "Theo"
+      ],
+      "awayMvp": [
+        "Anja",
+        "Justin"
+      ],
+      "month": "2026-11",
+      "date": "2026-11-23",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-psv-i",
+      "home": "WSG",
+      "away": "PSV I",
+      "score": "1:3",
+      "sets": [
+        "24:26",
+        "23:25",
+        "25:22",
+        "21:25"
+      ],
+      "homeMvp": [
+        "Katrin",
+        "Andre"
+      ],
+      "awayMvp": [
+        "Isa",
+        "Marci"
+      ],
+      "month": "2026-11",
+      "date": "2026-11-30",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-vc-youngsters",
+      "home": "HSA",
+      "away": "VC Youngsters",
+      "score": "3:2",
+      "sets": [
+        "25:23",
+        "17:25",
+        "22:25",
+        "25:21",
+        "15:13"
+      ],
+      "homeMvp": [
+        "Johanna",
+        "Conrad"
+      ],
+      "awayMvp": [
+        "Eni",
+        "Nils A."
+      ],
+      "month": "2026-11",
+      "date": "2026-11-30",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/block-party-vs-ocean-aces",
       "home": "Block Party",
       "away": "Ocean Aces",
-      "month": "2026-11",
-      "date": "2026-11-30",
-      "time": "",
-      "location": "",
       "score": "3:1",
       "sets": [
         "25:9",
@@ -514,16 +852,40 @@
         "Mina",
         "Alex"
       ],
+      "month": "2026-11",
+      "date": "2026-11-30",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hugos-vs-sv-barth",
+      "home": "Hugos",
+      "away": "Barth",
+      "score": "3:0",
+      "sets": [
+        "25:13",
+        "25:7",
+        "25:8"
+      ],
+      "homeMvp": [
+        "Caro",
+        "Tilo"
+      ],
+      "awayMvp": [
+        "Nina",
+        "Lukas"
+      ],
+      "month": "2026-12",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-vc-favoriten",
       "home": "Los Pelotazos",
       "away": "VC Favoriten",
-      "month": "2026-12",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "0:3",
       "sets": [
         "20:25",
@@ -535,19 +897,19 @@
         "Felix"
       ],
       "awayMvp": [
-        "Charlotte C",
+        "Charlotte",
         "Leschi"
       ],
+      "month": "2026-12",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-svhk-iv",
       "home": "SV Abtshagen",
       "away": "SVHK 4",
-      "month": "2026-12",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "3:0",
       "sets": [
         "25:20",
@@ -562,16 +924,16 @@
         "Katharina",
         "Tim"
       ],
+      "month": "2026-12",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-ocean-aces",
       "home": "VC Favoriten",
       "away": "Ocean Aces",
-      "month": "2026-12",
-      "date": "",
-      "time": "",
-      "location": "",
       "score": "3:0",
       "sets": [
         "25:8",
@@ -579,224 +941,476 @@
         "25:17"
       ],
       "homeMvp": [
-        "Leah N",
+        "Leah",
         "Niklas"
       ],
       "awayMvp": [
-        "Josi J",
-        "Nico N"
+        "Josi",
+        "Nico"
       ],
+      "month": "2026-12",
+      "date": "",
+      "time": "",
+      "location": "",
+      "rank": ""
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-vc-youngsters",
+      "home": "WSG",
+      "away": "VC Youngsters",
+      "score": "0:3",
+      "sets": [
+        "26:28",
+        "18:25",
+        "12:25"
+      ],
+      "homeMvp": [
+        "Gloria",
+        "Dirk"
+      ],
+      "awayMvp": [
+        "Eni",
+        "Nils H."
+      ],
+      "month": "2026-12",
+      "date": "",
+      "time": "",
+      "location": "",
       "rank": ""
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-svhk-iv",
       "home": "PSV I",
       "away": "SVHK 4",
-      "month": "2027-01",
-      "date": "2027-01-04",
-      "time": "20:00",
-      "location": "Marie Curie Turnhalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Verlegt vom 09.11.2026"
+      "month": "2027-01",
+      "date": "2027-01-04",
+      "time": "20:00",
+      "location": "Marie Curie Turnhalle",
+      "rank": "Was Mon, 9. Nov"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-vc-youngsters-playoff",
+      "home": "HSA",
+      "away": "VC Youngsters",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-01",
+      "date": "2027-01-18",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-svhk-iv",
       "home": "Ocean Aces",
       "away": "SVHK 4",
-      "month": "2027-01",
-      "date": "2027-01-18",
-      "time": "20:00",
-      "location": "BFW Sporthalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-01",
+      "date": "2027-01-18",
+      "time": "20:00",
+      "location": "BFW Sporthalle",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-psv-i-playoff",
+      "home": "WSG",
+      "away": "PSV I",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-01",
+      "date": "2027-01-18",
+      "time": "20:00",
+      "location": "Sporthalle Schill",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/blockparty-vs-sv-barth",
+      "home": "Block Party",
+      "away": "Barth",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-01",
+      "date": "2027-01-18",
+      "time": "20:00",
+      "location": "Marie Curie Turnhalle",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-hugos-playoff",
       "home": "Los Pelotazos",
       "away": "Hugos",
-      "month": "2027-01",
-      "date": "2027-01-20",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 1–6"
+      "month": "2027-01",
+      "date": "2027-01-20",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-vc-favoriten",
+      "home": "SV Abtshagen",
+      "away": "VC Favoriten",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-01",
+      "date": "2027-01-21",
+      "time": "19:30",
+      "location": "Sporthalle Abtshagen",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-youngsters-vs-hugos",
+      "home": "VC Youngsters",
+      "away": "Hugos",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-02",
+      "date": "2027-02-01",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-hsa",
+      "home": "VC Favoriten",
+      "away": "HSA",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-02",
+      "date": "2027-02-01",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-block-party",
+      "home": "PSV I",
+      "away": "Block Party",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-02",
+      "date": "2027-02-01",
+      "time": "20:00",
+      "location": "Marie Curie Turnhalle",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-ocean-aces",
       "home": "WSG",
       "away": "Ocean Aces",
-      "month": "2027-02",
-      "date": "2027-02-01",
-      "time": "20:00",
-      "location": "Sporthalle Schill",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-02",
+      "date": "2027-02-01",
+      "time": "20:00",
+      "location": "Sporthalle Schill",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-barth",
       "home": "SVHK 4",
       "away": "Barth",
-      "month": "2027-02",
-      "date": "2027-02-03",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-02",
+      "date": "2027-02-03",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-los-pelotazos",
       "home": "SV Abtshagen",
       "away": "Los Pelotazos",
-      "month": "2027-02",
-      "date": "2027-02-04",
-      "time": "19:30",
-      "location": "Sporthalle Abtshagen",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 1–6"
+      "month": "2027-02",
+      "date": "2027-02-04",
+      "time": "19:30",
+      "location": "Sporthalle Abtshagen",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-youngsters-vs-sv-abtshagen-playoff",
+      "home": "VC Youngsters",
+      "away": "SV Abtshagen",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-02",
+      "date": "2027-02-22",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-hugos",
+      "home": "HSA",
+      "away": "Hugos",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-02",
+      "date": "2027-02-22",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/block-party-vs-wsg",
+      "home": "Block Party",
+      "away": "WSG",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-02",
+      "date": "2027-02-22",
+      "time": "20:00",
+      "location": "Marie Curie Turnhalle",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-barth",
       "home": "Ocean Aces",
       "away": "Barth",
-      "month": "2027-02",
-      "date": "2027-02-22",
-      "time": "20:00",
-      "location": "BFW Sporthalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-02",
+      "date": "2027-02-22",
+      "time": "20:00",
+      "location": "BFW Sporthalle",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-vc-favoriten-playoff",
       "home": "Los Pelotazos",
       "away": "VC Favoriten",
-      "month": "2027-02",
-      "date": "2027-02-24",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 1–6"
+      "month": "2027-02",
+      "date": "2027-02-24",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 1st place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-psv-i",
       "home": "SVHK 4",
       "away": "PSV I",
-      "month": "2027-02",
-      "date": "2027-02-24",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-02",
+      "date": "2027-02-24",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-sv-abtshagen",
+      "home": "HSA",
+      "away": "SV Abtshagen",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-03",
+      "date": "2027-03-15",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-hugos-playoff",
+      "home": "VC Favoriten",
+      "away": "Hugos",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-03",
+      "date": "2027-03-15",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-block-party",
       "home": "Ocean Aces",
       "away": "Block Party",
-      "month": "2027-03",
-      "date": "2027-03-15",
-      "time": "20:00",
-      "location": "BFW Sporthalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-03",
+      "date": "2027-03-15",
+      "time": "20:00",
+      "location": "BFW Sporthalle",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-sv-barth",
+      "home": "PSV I",
+      "away": "Barth",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-03",
+      "date": "2027-03-15",
+      "time": "20:00",
+      "location": "Marie Curie Turnhalle",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-vc-youngsters",
       "home": "Los Pelotazos",
       "away": "VC Youngsters",
-      "month": "2027-03",
-      "date": "2027-03-17",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 1–6"
+      "month": "2027-03",
+      "date": "2027-03-17",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 1st place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-wsg-playoff",
       "home": "SVHK 4",
       "away": "WSG",
-      "month": "2027-03",
-      "date": "2027-03-17",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-03",
+      "date": "2027-03-17",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-vc-youngsters",
+      "home": "VC Favoriten",
+      "away": "VC Youngsters",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-04",
+      "date": "2027-04-19",
+      "time": "20:00",
+      "location": "Sporthalle Diesterweg",
+      "rank": "Playoffs for 1st place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-ocean-aces",
       "home": "PSV I",
       "away": "Ocean Aces",
-      "month": "2027-04",
-      "date": "2027-04-19",
-      "time": "20:00",
-      "location": "Marie Curie Turnhalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-04",
+      "date": "2027-04-19",
+      "time": "20:00",
+      "location": "Marie Curie Turnhalle",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-sv-barth",
+      "home": "WSG",
+      "away": "Barth",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-04",
+      "date": "2027-04-19",
+      "time": "20:00",
+      "location": "Sporthalle Schill",
+      "rank": "Playoffs for 7th place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-hsa",
       "home": "Los Pelotazos",
       "away": "HSA",
-      "month": "2027-04",
-      "date": "2027-04-21",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 1–6"
+      "month": "2027-04",
+      "date": "2027-04-21",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 1st place"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-block-party",
       "home": "SVHK 4",
       "away": "Block Party",
-      "month": "2027-04",
-      "date": "2027-04-21",
-      "time": "20:00",
-      "location": "Vogelsanghalle",
       "score": "",
       "sets": [],
       "homeMvp": [],
       "awayMvp": [],
-      "rank": "Platzierungsrunde 7–12"
+      "month": "2027-04",
+      "date": "2027-04-21",
+      "time": "20:00",
+      "location": "Vogelsanghalle",
+      "rank": "Playoffs for 7th place"
+    },
+    {
+      "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-hugos",
+      "home": "SV Abtshagen",
+      "away": "Hugos",
+      "score": "",
+      "sets": [],
+      "homeMvp": [],
+      "awayMvp": [],
+      "month": "2027-04",
+      "date": "2027-04-22",
+      "time": "19:30",
+      "location": "Sporthalle Abtshagen",
+      "rank": "Playoffs for 1st place"
     }
   ]
 }
