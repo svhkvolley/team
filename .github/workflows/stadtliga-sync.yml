@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '12 * * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/stadtliga-sync.yml'
+      - 'scripts/sync-stadtliga.mjs'
 permissions:
   contents: write
 concurrency:
