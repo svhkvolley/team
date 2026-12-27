@@ -1346,6 +1346,7 @@ let v147ProgressQueue=Promise.resolve();
 function v147HandoffRequested(){return new URLSearchParams(location.search).get('setup')==='1';}
 function v147ConsumeHandoff(){if(!v147HandoffRequested())return;try{const u=new URL(location.href);u.searchParams.delete('setup');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch{}}
 function v136ResumeStep(){
+ if(v9Pref().onboarding_done&&v147HandoffRequested())return 4;
  const local=v136LocalResumeStep(),remote=Number(rows('connect_v147_setup_progress')[0]?.step);
  return Math.max(local,Number.isInteger(remote)&&remote>=0&&remote<v136Steps.length?remote:0,v147HandoffRequested()?4:0);
 }
