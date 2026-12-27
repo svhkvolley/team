@@ -1,0 +1,30 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('connect-app.html','utf8');let code=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];code=code.replace(/^\(async\(\)=>\{const h=new URLSearchParams\(location.hash.slice\(1\)\).*$/m,'');
+const el={addEventListener(){},querySelector(){return null},querySelectorAll(){return []},classList:{toggle(){},add(){},remove(){}},style:{},contains(){return true},closest(){return null},append(){},innerHTML:'',dataset:{}};
+const document={getElementById(){return el},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},body:el,hidden:false};const store={getItem(){return null},setItem(){},removeItem(){}};const window={addEventListener(){},matchMedia(){return {matches:false,addEventListener(){}}},scrollTo(){}};const loc={href:'https://example.invalid/connect-app.html',search:'',hash:'',pathname:'/connect-app.html',protocol:'https:'};const ctx={document,window,location:loc,history:{},navigator:{},localStorage:store,sessionStorage:store,URL,URLSearchParams,Intl,Date,Map,Set,Promise,console,crypto:globalThis.crypto,setInterval(){},setTimeout(){},clearTimeout(){},CSS:{escape:x=>x},Element:class{},HTMLInputElement:class{},FormData:class{},confirm:()=>true};ctx.globalThis=ctx;vm.createContext(ctx);
+try{vm.runInContext(code,ctx)}catch(e){console.error('BOOT TEST',e);throw e}
+const run=s=>vm.runInContext(s,ctx);
+run(`
+token='fixture';user={id:'u1'};membership={status:'approved'};isAdmin=true;v9ActualAdmin=true;
+const ended8={id:'e1',title:'Beste Sektionsleitung',closed:true,closes_at:new Date(Date.now()+86400000).toISOString(),candidate_ids:['p1','p2']};
+const expired8={...ended8,id:'e2',closed:false,closes_at:new Date(Date.now()-86400000).toISOString()};
+const current8={...ended8,id:'e3',closed:false};
+db.connect_v9_elections=[ended8,expired8,current8];
+db.connect_v9_voters=[{election_id:'e1',user_id:'u1'}];
+db.connect_awards_v7=[{id:'a1',title:'Verliehen',v9_election_id:'e1'}];
+`);
+assert(run('v155ElectionCard(ended8)').includes('Abstimmung löschen'));
+assert(run('v155ElectionCard(expired8)').includes('Abstimmung löschen'));
+assert(!run('v155ElectionCard(current8)').includes('Abstimmung löschen'));
+assert(run('v156ElectionDeletePrompt(ended8)').includes('Hall of Fame'));
+run('isAdmin=false');assert(!run('v155ElectionCard(ended8)').includes('Abstimmung löschen'));
+await assert.rejects(run('v156DeleteElection("e1")'),/Nur Sektionsleitung/);
+run('isAdmin=true');
+await assert.rejects(run('v156DeleteElection("e3")'),/Nur beendete/);
+await assert.rejects(run('v156DeleteElection("missing")'),/Nur beendete/);
+run('let writes8=[];write=async (...args)=>{writes8.push(args);return [{}]};load=async()=>{};message=()=>{}');
+await run('v156DeleteElection("e1")');
+assert.equal(run('writes8.length'),1);
+assert.equal(run('writes8[0].join("|")'),'connect_v9_elections|DELETE|?id=eq.e1');
+assert(run('db.connect_awards_v7.some(a=>a.id==="a1")'));
+console.log('PASS Update 8: admin-only ended/expired election deletion, explicit row filter, active/member rejection, award preservation warning');
