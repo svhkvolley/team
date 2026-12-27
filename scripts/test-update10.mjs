@@ -19,5 +19,5 @@ assert(run('awardList([award10])').includes('portrait'));
 assert(run('awardList([{...award10,v9_category_id:null}],false,true)').includes('🏆'));
 assert.equal(run('v158AwardDescription({...award10,description:"Eigene Beschreibung: Manuell auswählen"})'),'Eigene Beschreibung: Manuell auswählen');
 assert.equal(run('v158AwardDescription({...award10,description:"Von den Wahlberechtigten gewählt. Event · Turnier"})'),'Von den Wahlberechtigten gewählt. Event · Turnier');
-assert(html.includes("v114ProfileBlock('Hall of Fame','trophy',awardList(awards,false,true))"));
+assert(html.includes("v114ProfileBlock('Hall of Fame','trophy',v159PlayerBadges(awards))"));
 console.log('PASS Update 10: personal award icon instead of portrait, fallback trophy, exact legacy text cleanup, general Hall of Fame unchanged');
