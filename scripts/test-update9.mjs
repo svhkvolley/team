@@ -1,0 +1,26 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('connect-app.html','utf8');let code=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];code=code.replace(/^\(async\(\)=>\{const h=new URLSearchParams\(location.hash.slice\(1\)\).*$/m,'');
+const el={addEventListener(){},querySelector(){return null},querySelectorAll(){return []},classList:{toggle(){},add(){},remove(){}},style:{},contains(){return true},closest(){return null},append(){},innerHTML:'',dataset:{}};
+const document={getElementById(){return el},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},body:el,hidden:false};const store={getItem(){return null},setItem(){},removeItem(){}};const window={addEventListener(){},matchMedia(){return {matches:false,addEventListener(){}}},scrollTo(){}};const loc={href:'https://example.invalid/connect-app.html',search:'',hash:'',pathname:'/connect-app.html',protocol:'https:'};const ctx={document,window,location:loc,history:{},navigator:{},localStorage:store,sessionStorage:store,URL,URLSearchParams,Intl,Date,Map,Set,Promise,console,crypto:globalThis.crypto,setInterval(){},setTimeout(){},clearTimeout(){},CSS:{escape:x=>x},Element:class{},HTMLInputElement:class{},FormData:class{},confirm:()=>true};ctx.globalThis=ctx;vm.createContext(ctx);
+try{vm.runInContext(code,ctx)}catch(e){console.error('BOOT TEST',e);throw e}
+const run=s=>vm.runInContext(s,ctx);
+run('token="fixture";user={id:"u1"};membership={status:"approved"};isAdmin=false;v9ActualAdmin=false');
+ctx.navigator.userAgent='Android';
+run('v123InstalledNow=true');
+assert.equal(run('v123Standalone()'),false);
+assert.equal(run('v123CanNative()'),false);
+assert(run('v144InstallControls(true)').includes('App-Übersicht'));
+assert(!run('v136InstallUI()').includes('Bereits installiert'));
+ctx.window.matchMedia=()=>({matches:true});assert.equal(run('v123Standalone()'),true);
+assert(run('v136InstallUI()').includes('Bereits installiert'));
+ctx.window.matchMedia=()=>({matches:false});run('v123InstalledNow=false');
+assert(run('v144InstallControls(false)').includes('Schon installiert, aber kein Symbol?'));
+ctx.navigator.userAgent='iPhone';assert(run('v144InstallControls(false)').includes('Als Web-App öffnen'));
+ctx.navigator.userAgent='Android';ctx.navigator.serviceWorker={};ctx.window.PushManager={};ctx.window.Notification={};ctx.Notification={permission:'granted'};
+run('v124PushOwner="u1";v124PushDevice="active"');
+assert(run('v124PushMain()').includes('Hintergrundtest (30 Sek.)'));
+assert(run('v124PushMain()').includes('v117PushBackgroundTest'));
+assert(run('v124PushMain()').includes('Push erneuern'));
+assert(html.includes('body:{endpoint:sub.endpoint,background}'));
+assert(fs.readFileSync('connect-app-sw.js','utf8').includes('Dein Push-Hintergrundtest (30 Sekunden).'));
+console.log('PASS Update 9: real standalone vs confirmed installation, Android home screen help, iOS installation help, delayed push test, endpoint-scoped test');
