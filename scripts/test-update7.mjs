@@ -1,0 +1,36 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('connect-app.html','utf8');let code=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];code=code.replace(/^\(async\(\)=>\{const h=new URLSearchParams\(location.hash.slice\(1\)\).*$/m,'');
+const el={addEventListener(){},querySelector(){return null},querySelectorAll(){return []},classList:{toggle(){},add(){},remove(){}},style:{},contains(){return true},closest(){return null},append(){},innerHTML:'',dataset:{}};
+const document={getElementById(){return el},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},body:el,hidden:false};const store={getItem(){return null},setItem(){},removeItem(){}};const window={addEventListener(){},matchMedia(){return {matches:false,addEventListener(){}}},scrollTo(){}};const loc={href:'https://example.invalid/connect-app.html',search:'',hash:'',pathname:'/connect-app.html',protocol:'https:'};const ctx={document,window,location:loc,history:{},navigator:{},localStorage:store,sessionStorage:store,URL,URLSearchParams,Intl,Date,Map,Set,Promise,console,crypto:globalThis.crypto,setInterval(){},setTimeout(){},clearTimeout(){},CSS:{escape:x=>x},Element:class{},HTMLInputElement:class{},FormData:class{},confirm:()=>true};ctx.globalThis=ctx;vm.createContext(ctx);
+try{vm.runInContext(code,ctx)}catch(e){console.error('BOOT TEST',e);throw e}
+const run=s=>vm.runInContext(s,ctx);
+run(`
+token='fixture';user={id:'u1'};membership={status:'approved'};isAdmin=false;v9ActualAdmin=false;
+const election7=(id,title,closed=false,expired=false)=>({id,title,closed,closes_at:new Date(Date.now()+(expired?-1:1)*86400000).toISOString(),candidate_ids:['p1','p2'],source_label:'Turnier',category_id:'c1'});
+db.connect_v9_elections=[election7('e1','Offene Wahl'),election7('e2','Gewählte Wahl'),election7('e3','Geschlossene Wahl',true),election7('e4','Abgelaufene Wahl',false,true),election7('e5','Fremde Wahl')];
+db.connect_v9_voters=['e1','e2','e3','e4'].map(election_id=>({election_id,user_id:'u1'})).concat([{election_id:'e5',user_id:'u2'}]);
+db.connect_v9_ballots=[{election_id:'e2',user_id:'u1',candidate_id:'p1'},{election_id:'e1',user_id:'u2',candidate_id:'p2'}];
+db.connect_profiles=[{id:'p1',display_name:'Anna'},{id:'p2',display_name:'Ben'}];db.connect_v9_award_categories=[{id:'c1',title:'MVP'}];db.v9Results=[{election_id:'e1',candidate_id:'p1',total:999}];
+`);
+assert.equal(run('v155OpenElections().map(e=>e.id).join(",")'),'e1,e2');
+let h7=run('v155ElectionDashboard()');
+assert(h7.includes('Auszeichnungswahlen')&&h7.includes('Offene Wahl')&&h7.includes('Gewählte Wahl')&&h7.includes('Stimme abgeben')&&h7.includes('Stimme gespeichert'));
+assert(!/Geschlossene Wahl|Abgelaufene Wahl|Fremde Wahl|999/.test(h7));
+assert.equal(run('v118Tasks().filter(x=>x.action==="v155ElectionOpen").map(x=>x.id).join(",")'),'e1');
+assert(run('v155ElectionCard(db.connect_v9_elections[0])').includes('Stimme speichern'));
+assert(!run('v155ElectionCard(db.connect_v9_elections[4])').includes('Stimme speichern'));
+assert(!run('v155ElectionCard(db.connect_v9_elections[2])').includes('Stimme speichern'));
+assert(!run('v155ElectionCard(db.connect_v9_elections[0])').includes('999'));
+run('v9ActualAdmin=true;isAdmin=false');assert.equal(run('v155OpenElections().map(e=>e.id).join(",")'),'e1,e2');
+run('isAdmin=true');assert.equal(run('v155OpenElections().map(e=>e.id).join(",")'),'e1,e2,e5');
+assert(!run('v155ElectionCard(db.connect_v9_elections[0])').includes('Stimme speichern'));
+run('isAdmin=false;v9ActualAdmin=false;token=""');assert.equal(run('v155ElectionDashboard()'),'');
+run('token="fixture";db.connect_v9_elections=[]');assert.equal(run('v155ElectionDashboard()'),'');assert.equal(run('v118Tasks().length'),0);
+ctx.navigator.serviceWorker={};ctx.window.PushManager={};ctx.window.Notification={};ctx.Notification={permission:'granted'};
+run('v124PushOwner="u1";v124PushDevice="active"');
+const push7=run('v124PushMain()');
+assert(push7.includes('Auf diesem Gerät registriert')&&push7.includes('Testnachricht senden')&&push7.includes('Push erneuern'));
+assert(!push7.includes('Du erhältst'));
+assert.equal(run('v124PushState()'),'active');
+ctx.Notification.permission='denied';assert.equal(run('v124PushState()'),'blocked');assert(!run('v124PushMain()').includes('Testnachricht senden'));
+console.log('PASS Update 7: ongoing eligible election dashboard, open tasks, votes/closed/expired/privacy, admin and member mode, visible push self-test and registration state');
