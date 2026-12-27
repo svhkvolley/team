@@ -1,0 +1,46 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('connect-app.html','utf8');let code=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];code=code.replace(/^\(async\(\)=>\{const h=new URLSearchParams\(location.hash.slice\(1\)\).*$/m,'');
+const el={addEventListener(){},querySelector(){return null},querySelectorAll(){return []},classList:{toggle(){},add(){},remove(){}},style:{},contains(){return true},closest(){return null},append(){},innerHTML:'',dataset:{}};
+const document={getElementById(){return el},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},body:el,hidden:false};const store={getItem(){return null},setItem(){},removeItem(){}};const window={addEventListener(){},matchMedia(){return {matches:false,addEventListener(){}}},scrollTo(){}};const loc={href:'https://example.invalid/connect-app.html',search:'',hash:'',pathname:'/connect-app.html',protocol:'https:'};const ctx={document,window,location:loc,history:{},navigator:{},localStorage:store,sessionStorage:store,URL,URLSearchParams,Intl,Date,Map,Set,Promise,console,crypto:globalThis.crypto,setInterval(){},setTimeout(){},clearTimeout(){},CSS:{escape:x=>x},Element:class{},HTMLInputElement:class{},FormData:class{},confirm:()=>true};ctx.globalThis=ctx;vm.createContext(ctx);
+try{vm.runInContext(code,ctx)}catch(e){console.error('BOOT TEST',e);throw e}
+const run=s=>vm.runInContext(s,ctx);
+run(`
+const today5=v148Today(), upcoming5=new Date(Date.now()+4*86400000).toISOString();
+publicTeams=[['Hanse','freizeit','hanse'],['Vinke','freizeit','vinke'],['Männer','liga','men','men'],['SVHK4','liga','svhk4','mixed'],['Los Pelotazos','liga','pelotazos','mixed'],['Ocean Aces','liga','ocean','mixed']];
+publicData={posts:[],teamText:[{team_id:'hanse',description:'Freizeitvolleyball mit Ambitionen.\\n\\nLange Mannschaftsbeschreibung.\\n\\nMittwoch · Vogelsanghalle'},{team_id:'vinke',description:'Gemeinsam ans Netz.\\nMontag · BFW-Halle'}],teamSlots:[{team_id:'hanse',valid_from:today5,valid_until:'2099-12-31',weekday:3,hall:'Vogelsang',starts:'20:00',ends:'22:00'}],media:[{id:'old',team_id:'hanse',kind:'team_photo',bucket_id:'connect-public',object_path:'older.jpg',created_at:'2026-01-01'},{id:'pub',team_id:'hanse',kind:'team_photo',bucket_id:'connect-public',object_path:'newpublic.jpg',created_at:'2026-02-01'},{id:'private',team_id:'hanse',kind:'team_photo',bucket_id:'connect-private',object_path:'private.jpg',created_at:'2026-03-01'}],league:[{id:'match',team_id:'pelotazos',opponent:'Hugos',starts_at:upcoming5,is_public:true,season:'2026/2027'}],leagueStandings:{groups:[]}};
+token='';isAdmin=false;v9ActualAdmin=false;
+`);
+const card=run("v148PublicTeamCard(publicTeams[0])");
+assert(card.includes('Freizeitvolleyball mit Ambitionen.')&&card.includes('Mittwoch · Vogelsang'));
+assert(!card.includes('Lange Mannschaftsbeschreibung')&&!card.includes('20:00')&&!card.includes('private.jpg')&&!card.includes('older.jpg')&&card.includes('newpublic.jpg'));
+const detail=run("v122PublicTeamDetail(publicTeams[0])");
+assert(detail.includes('Lange Mannschaftsbeschreibung')&&detail.includes('Probetraining anfragen')&&detail.includes('v153Trial'));
+const league=run('publicTeamList(true)');
+assert(league.indexOf('Mixed-Mannschaften')<league.indexOf('Herrenmannschaften'));
+assert(league.indexOf('Ocean Aces')<league.indexOf('Männer')&&league.indexOf('SVHK4')<league.indexOf('Männer'));
+assert(league.includes('Hugos')&&league.includes('v153-league-photo')&&!league.includes('Noch nicht gestartet'));
+const training=run("v153TrainingCard('friday','Freitag','Volleyball Open – So beginnt das Wochenende!\\nCurie-Halle | 3 Spielfelder\\n\\nAlle sind willkommen.\\n\\n• Classic\\n• **Technik**\\n<script>alert(1)</script>')");
+assert(training.includes('<h2>Volleyball Open</h2>')&&training.includes('Curie-Halle · 3 Spielfelder')&&training.includes('<li>Classic</li>')&&training.includes('<strong>Technik</strong>')&&!training.includes('<script>')&&training.includes('day:friday'));
+assert.equal(run("v153TrialContext('hanse').day"),'wednesday');assert.equal(run("v153TrialContext('vinke').day"),'monday');assert.equal(run("v153TrialContext('pelotazos').interest"),'league');
+run("v153InquiryContext=v153TrialContext('hanse')");
+let inquiry=run('inquiryForm()');assert(inquiry.includes('value="hanse" selected')&&inquiry.includes('value="wednesday" selected')&&inquiry.includes('value="recreation" checked'));
+run("v153InquiryContext=v153TrialContext('day:friday')");
+inquiry=run('inquiryForm()');assert(inquiry.includes('value="open-friday" selected')&&inquiry.includes('value="friday" selected'));
+assert.equal(run("v153InquiryPayload({preferred_team:'open-friday',day:'friday'},{getAll:()=>['technique']}).p_team"),'');
+assert.equal(run("v153InquiryPayload({preferred_team:'hanse',day:'wednesday'},{getAll:()=>['recreation']}).p_team"),'hanse');
+run(`
+token='fixture';user={id:'u1'}; membership={status:'approved'};isAdmin=true;v9ActualAdmin=true;
+db={connect_profiles:[{id:'p1',display_name:'Test Person',user_id:'u1'}],connect_v9_preferences:[{user_id:'u1',internal_photos:true,public_photos:false}],connect_teams:[{id:'hanse',kind:'freizeit',name:'Hanse'},{id:'men',kind:'liga',name:'Männer',league_category:'men'},{id:'pelotazos',kind:'liga',name:'Los Pelotazos',league_category:'mixed'}],connect_media:publicData.media,connect_inquiries:[{id:'inquiry5',display_name:'Test',email:'test@example.invalid',preferred_team:'Hanse',preferred_day:'wednesday',status:'new'}]};
+`);
+const teamAdmin=run("v12TeamDetail(team('hanse'))");
+assert(teamAdmin.includes('v12TeamPhoto')&&teamAdmin.includes('Mannschaftsfoto bearbeiten'));
+const photo=run("v153TeamPhotoEditor(team('hanse'))");
+assert(photo.includes("Mannschaftsfoto speichern")&&photo.includes('v153_team_editor')&&photo.includes('Nur im Mitgliederbereich')&&photo.includes('Intern und öffentlich')&&photo.includes('Aktuelles internes Mannschaftsfoto')&&photo.includes('Aktuelles öffentliches Mannschaftsfoto')&&photo.includes('v12TeamPhotoRemove'));
+assert.doesNotThrow(()=>run("v9CheckSubjects(['p1'],false,{has:()=>true})"));
+assert.throws(()=>run("v9CheckSubjects(['p1'],true,{has:()=>true})"),/Foto-Freigabe fehlt/);
+assert.equal(run("v153TeamPhotoPublic({team_photo_scope:'public'})"),true);
+assert.equal(run("v153TeamPhotoPublic({team_photo_scope:'internal'})"),false);
+assert(run("inboxPage()").includes('<b>Mannschaft:</b> Hanse'));
+const internalLeague=run("v137LeaguePage(true)");assert(!internalLeague.includes('Ligazentrale'));
+run('isAdmin=false');assert.equal(run('inboxPage()'),'');assert(!run("v12TeamDetail(team('hanse'))").includes('v12TeamPhoto'));
+console.log('PASS Update 5: compact team cards, mixed/men order, structured training, prefilled trial inquiry, direct admin photo editor and consent safeguards, compact league center');
