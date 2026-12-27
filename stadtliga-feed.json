@@ -1,25 +1,15 @@
 {
   "schema": 1,
   "season": "2026/2027",
-  "capturedAt": "2026-12-27T05:42:08.470Z",
+  "capturedAt": "2026-12-27T13:13:37.720Z",
   "source": "https://stadtliga-stralsund.de/",
   "groups": [
     {
-      "name": "Platzierungsrunde 1–6",
+      "name": "Playoffs for places 1–6",
       "start_rank": 1,
       "rows": [
         [
           "SV Abtshagen",
-          "0",
-          "0",
-          "0",
-          "0",
-          "0 : 0",
-          "0 : 0",
-          "0"
-        ],
-        [
-          "VC Favoriten",
           "0",
           "0",
           "0",
@@ -49,7 +39,7 @@
           "0"
         ],
         [
-          "Los Pelotazos",
+          "Hugos",
           "0",
           "0",
           "0",
@@ -59,7 +49,17 @@
           "0"
         ],
         [
-          "Hugos",
+          "VC Favoriten",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
+        ],
+        [
+          "Los Pelotazos",
           "0",
           "0",
           "0",
@@ -71,31 +71,11 @@
       ]
     },
     {
-      "name": "Platzierungsrunde 7–12",
+      "name": "Playoffs for places 7–12",
       "start_rank": 7,
       "rows": [
         [
-          "Ocean Aces",
-          "0",
-          "0",
-          "0",
-          "0",
-          "0 : 0",
-          "0 : 0",
-          "0"
-        ],
-        [
           "SVHK 4",
-          "0",
-          "0",
-          "0",
-          "0",
-          "0 : 0",
-          "0 : 0",
-          "0"
-        ],
-        [
-          "WSG",
           "0",
           "0",
           "0",
@@ -115,7 +95,27 @@
           "0"
         ],
         [
+          "WSG",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
+        ],
+        [
           "Block Party",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0 : 0",
+          "0 : 0",
+          "0"
+        ],
+        [
+          "Ocean Aces",
           "0",
           "0",
           "0",
@@ -1004,7 +1004,7 @@
       "date": "2027-01-18",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-svhk-iv",
@@ -1018,7 +1018,7 @@
       "date": "2027-01-18",
       "time": "20:00",
       "location": "BFW Sporthalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-psv-i-playoff",
@@ -1032,7 +1032,7 @@
       "date": "2027-01-18",
       "time": "20:00",
       "location": "Sporthalle Schill",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/blockparty-vs-sv-barth",
@@ -1046,7 +1046,7 @@
       "date": "2027-01-18",
       "time": "20:00",
       "location": "Marie Curie Turnhalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-hugos-playoff",
@@ -1060,7 +1060,7 @@
       "date": "2027-01-20",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-vc-favoriten",
@@ -1074,7 +1074,7 @@
       "date": "2027-01-21",
       "time": "19:30",
       "location": "Sporthalle Abtshagen",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-youngsters-vs-hugos",
@@ -1088,7 +1088,7 @@
       "date": "2027-02-01",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-hsa",
@@ -1102,7 +1102,7 @@
       "date": "2027-02-01",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-block-party",
@@ -1116,7 +1116,7 @@
       "date": "2027-02-01",
       "time": "20:00",
       "location": "Marie Curie Turnhalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-ocean-aces",
@@ -1130,7 +1130,7 @@
       "date": "2027-02-01",
       "time": "20:00",
       "location": "Sporthalle Schill",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-barth",
@@ -1144,7 +1144,7 @@
       "date": "2027-02-03",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-los-pelotazos",
@@ -1158,7 +1158,7 @@
       "date": "2027-02-04",
       "time": "19:30",
       "location": "Sporthalle Abtshagen",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-youngsters-vs-sv-abtshagen-playoff",
@@ -1172,7 +1172,7 @@
       "date": "2027-02-22",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-hugos",
@@ -1186,7 +1186,7 @@
       "date": "2027-02-22",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/block-party-vs-wsg",
@@ -1200,7 +1200,7 @@
       "date": "2027-02-22",
       "time": "20:00",
       "location": "Marie Curie Turnhalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-barth",
@@ -1214,7 +1214,7 @@
       "date": "2027-02-22",
       "time": "20:00",
       "location": "BFW Sporthalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-vc-favoriten-playoff",
@@ -1228,7 +1228,7 @@
       "date": "2027-02-24",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-psv-i",
@@ -1242,7 +1242,7 @@
       "date": "2027-02-24",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/hsa-vs-sv-abtshagen",
@@ -1256,7 +1256,7 @@
       "date": "2027-03-15",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-hugos-playoff",
@@ -1270,7 +1270,7 @@
       "date": "2027-03-15",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/ocean-aces-vs-block-party",
@@ -1284,7 +1284,7 @@
       "date": "2027-03-15",
       "time": "20:00",
       "location": "BFW Sporthalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-sv-barth",
@@ -1298,7 +1298,7 @@
       "date": "2027-03-15",
       "time": "20:00",
       "location": "Marie Curie Turnhalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-vc-youngsters",
@@ -1312,7 +1312,7 @@
       "date": "2027-03-17",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-wsg-playoff",
@@ -1326,7 +1326,7 @@
       "date": "2027-03-17",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/vc-favoriten-vs-vc-youngsters",
@@ -1340,7 +1340,7 @@
       "date": "2027-04-19",
       "time": "20:00",
       "location": "Sporthalle Diesterweg",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/psv-i-vs-ocean-aces",
@@ -1354,7 +1354,7 @@
       "date": "2027-04-19",
       "time": "20:00",
       "location": "Marie Curie Turnhalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/wsg-vs-sv-barth",
@@ -1368,7 +1368,7 @@
       "date": "2027-04-19",
       "time": "20:00",
       "location": "Sporthalle Schill",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/los-pelotazos-vs-hsa",
@@ -1382,7 +1382,7 @@
       "date": "2027-04-21",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/svhk-iv-vs-block-party",
@@ -1396,7 +1396,7 @@
       "date": "2027-04-21",
       "time": "20:00",
       "location": "Vogelsanghalle",
-      "rank": "Playoffs for 7th place"
+      "rank": "Playoffs for places 7–12"
     },
     {
       "id": "2026-2027/mixed-2026-2027/matches-mixed-2026-2027/sv-abtshagen-vs-hugos",
@@ -1410,7 +1410,7 @@
       "date": "2027-04-22",
       "time": "19:30",
       "location": "Sporthalle Abtshagen",
-      "rank": "Playoffs for 1st place"
+      "rank": "Playoffs for places 1–6"
     }
   ]
 }
