@@ -1,0 +1,43 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('connect-app.html','utf8');let code=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];code=code.replace(/^\(async\(\)=>\{const h=new URLSearchParams\(location.hash.slice\(1\)\).*$/m,'');
+const el={addEventListener(){},querySelector(){return null},querySelectorAll(){return []},classList:{toggle(){},add(){},remove(){}},style:{},contains(){return true},closest(){return null},append(){},innerHTML:'',dataset:{}};
+const document={getElementById(){return el},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},body:el,hidden:false};const store={getItem(){return null},setItem(){},removeItem(){}};const window={addEventListener(){},matchMedia(){return {matches:false,addEventListener(){}}},scrollTo(){}};const loc={href:'https://example.invalid/connect-app.html',search:'',hash:'',pathname:'/connect-app.html',protocol:'https:'};const ctx={document,window,location:loc,history:{},navigator:{},localStorage:store,sessionStorage:store,URL,URLSearchParams,Intl,Date,Map,Set,Promise,console,crypto:globalThis.crypto,setInterval(){},setTimeout(){},clearTimeout(){},CSS:{escape:x=>x},Element:class{},HTMLInputElement:class{},FormData:class{},confirm:()=>true};ctx.globalThis=ctx;vm.createContext(ctx);
+try{vm.runInContext(code,ctx)}catch(e){console.error('BOOT TEST',e);throw e}
+const run=s=>vm.runInContext(s,ctx);
+run(`
+token='fixture';user={id:'u1'};membership={status:'approved'};isAdmin=false;v9ActualAdmin=false;
+const start6=new Date(Date.now()+4*86400000).toISOString(),end6=new Date(Date.now()+4*86400000+7200000).toISOString();
+const t6={id:'t6',title:'Training',starts_at:start6,ends_at:end6,hall_id:'h',access_mode:'all'};
+const f6={id:'f6',training_id:'t6',field_no:1,capacity:12,access_mode:'all'};
+const p6a={id:'p6a',user_id:'u1',display_name:'Anna',photo_path:'anna.jpg'},p6b={id:'p6b',user_id:'u2',display_name:'Ben',photo_path:'ben.jpg'},p6c={id:'p6c',user_id:'u3',display_name:'Chris'};
+db={connect_profiles:[p6a,p6b,p6c],connect_trainings:[t6],connect_fields:[f6],connect_halls:[{id:'h',name:'Halle'}],connect_bookings:[{training_id:'t6',field_id:'f6',user_id:'u1',status:'yes'},{training_id:'t6',field_id:'f6',user_id:'u2',status:'yes'},{training_id:'t6',field_id:'f6',user_id:'u3',status:'no'}],field_access:[{field_id:'f6',can_book:true,confirmed:2}],fieldPeople:[{field_id:'f6',profile_id:'p6a',display_name:'Anna',status:'yes'},{field_id:'f6',profile_id:'p6b',display_name:'Ben',status:'yes'}],v9Portraits:[{profile_id:'p6a'}],connect_posts:[]};
+const poll6={id:'q6',question:'Testumfrage',kind:'multi',options:['Ja','Nein','<script>'],eligible:true,can_results:true,result_mode:'after_vote',count:2,mine:{choices:[1]},change_allowed:true,anonymous:false,totals:[{choice:1,total:1},{choice:2,total:2},{choice:3,total:0}],named_voters:[{profile_id:'p6a',display_name:'Anna',choices:[1,2]},{profile_id:'p6b',display_name:'Ben',choices:[2]}]};
+`);
+const preview=run('v154TrainingPeople(t6)');
+assert(preview.includes('2 dabei')&&preview.includes('Anna')&&preview.includes('Ben')&&!preview.includes('Chris'));
+assert(preview.includes('anna.jpg')&&!preview.includes('ben.jpg'));
+assert(run('v12OriginalTrainingLine({id:t6.id,start:t6.starts_at,end:t6.ends_at,title:t6.title,status:"Du hast zugesagt"})').includes('v154-training-people'));
+assert(run('v148CompactTraining(t6)').includes('2 dabei'));
+assert(run('v11OriginalTrainingDetail(t6)').includes('Teilnehmer (2)'));
+assert.equal(run('v154TrainingPeople({...t6,cancelled:true})'),'');
+let poll=run('v11OriginalPollCard(poll6)');
+assert(poll.includes('50 %')&&poll.includes('100 %')&&poll.includes('0 %')&&poll.includes('2 Teilnehmende')&&poll.includes('Deine Wahl')&&poll.includes('name="choice"')&&poll.includes('checked')&&poll.includes('Anna')&&poll.includes('Ben'));
+assert(!poll.includes('<progress')&&!poll.includes('<script>')&&!poll.includes('ben.jpg'));
+assert.equal((poll.match(/class="v154-option-label"/g)||[]).length,3);
+let anon=run('v11OriginalPollCard({...poll6,anonymous:true})');assert(!anon.includes('Anna')&&!anon.includes('Ben')&&!anon.includes('anna.jpg')&&anon.includes('Anonym'));
+let hidden=run('v11OriginalPollCard({...poll6,can_results:false,mine:null})');assert(!hidden.includes('50 %')&&!hidden.includes('Anna')&&!hidden.includes('2 Teilnehmende')&&hidden.includes('Ergebnisse sind noch nicht sichtbar'));
+let closed=run('v11OriginalPollCard({...poll6,closed:true})');assert(closed.includes('Beendet')&&!closed.includes('data-kind="v102Answer"')&&closed.includes('50 %'));
+let single=run('v11OriginalPollCard({...poll6,kind:"single"})');assert(single.includes('type="radio"'));
+let free=run('v11OriginalPollCard({...poll6,kind:"text",options:[],mine:{answer:"Meine Antwort"}})');assert(free.includes('Meine Antwort'));
+run('v9ActualAdmin=true;isAdmin=false;db.v102Polls=[{...poll6,result_mode:"closed",ended:false}]');assert.equal(run('rows("v102Polls")[0].can_results'),false);assert.equal(run('rows("v102Polls")[0].named_voters'),null);
+run(`
+const event6=(id,day,pin=false)=>({id,category:'event',title:id,event_start:day,published_at:'2025-01-01',pinned:pin,status:'published'});
+const events6=[event6('past-old','2025-01-01'),event6('far','2027-10-01',true),event6('past-new','2026-01-01'),event6('near','2027-01-01'),event6('undated',null)];
+const clock6=Date.parse('2026-12-27T23:00:00Z');
+`);
+assert.equal(run('v154SortPosts(events6,"event",clock6).map(p=>p.id).join(",")'),'near,far,undated,past-new,past-old');
+assert.equal(run('v154SortPosts(events6.filter(p=>v154EventPast(p,clock6)),"archive").map(p=>p.id).join(",")'),'past-new,past-old');
+assert.equal(run('v154UpcomingEvents(events6,clock6).map(p=>p.id).join(",")'),'near,far,undated');
+assert.equal(run('v154SortPosts([{id:"new",published_at:"2026-12-27"},{id:"pinned",pinned:true,published_at:"2025-01-01"},{id:"old",published_at:"2026-01-01"}],"news").map(p=>p.id).join(",")'),'pinned,new,old');
+assert.equal(run('v154EventPast({event_start:"2026-12-27",event_end:"2026-12-28"},clock6)'),false);
+console.log('PASS Update 6: participant preview and consent, integrated counts and bars, named/anonymous and hidden results, text/single/multiple and closed polls, upcoming/past/pinned sorting');
