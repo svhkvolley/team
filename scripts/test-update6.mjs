@@ -41,3 +41,16 @@ assert.equal(run('v154UpcomingEvents(events6,clock6).map(p=>p.id).join(",")'),'n
 assert.equal(run('v154SortPosts([{id:"new",published_at:"2026-12-27"},{id:"pinned",pinned:true,published_at:"2025-01-01"},{id:"old",published_at:"2026-01-01"}],"news").map(p=>p.id).join(",")'),'pinned,new,old');
 assert.equal(run('v154EventPast({event_start:"2026-12-27",event_end:"2026-12-28"},clock6)'),false);
 console.log('PASS Update 6: participant preview and consent, integrated counts and bars, named/anonymous and hidden results, text/single/multiple and closed polls, upcoming/past/pinned sorting');
+run(`
+v9ActualAdmin=false;isAdmin=false;db.connect_fields.push({id:'f7',training_id:'t6',field_no:2,capacity:12,access_mode:'all',purpose:'Technik Plus'});
+db.connect_bookings[1].field_id='f7';db.fieldPeople[1].field_id='f7';db.field_access[0].confirmed=1;db.field_access.push({field_id:'f7',can_book:true,confirmed:1});
+`);
+const multiDetail=run('v11OriginalTrainingDetail(t6)');
+const blocks=multiDetail.split('data-v154-field="');
+assert.equal(blocks.length,3);
+assert(blocks[1].startsWith('f6"')&&blocks[1].includes('Anna')&&!blocks[1].includes('Ben'));
+assert(blocks[2].startsWith('f7"')&&blocks[2].includes('Ben')&&!blocks[2].includes('Anna'));
+assert(!multiDetail.includes('v120-field-roster')&&!multiDetail.includes('Chris'));
+assert(multiDetail.includes('Teilnehmer nach Feld')&&multiDetail.includes('Technik Plus'));
+assert.equal(run('v154FieldRoster({...t6,cancelled:true})'),'');
+console.log('PASS hotfix: explicit always-visible field rosters with the correct participant and photo consent for each court');
