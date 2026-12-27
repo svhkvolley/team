@@ -1281,7 +1281,7 @@ function v146DashMenu(key){
 }
 function v146HiddenSettings(){const entries=Object.entries(v146HiddenMap());return entries.length?card('<h2>Ausgeblendete Dashboard-Inhalte</h2>'+entries.map(([key,title])=>'<div class="v11-ref"><b>'+E(title||key)+'</b>'+act('Wieder anzeigen','v146Restore',key)+'</div>').join('')):'';}
 async function v146SaveHidden(key,restore){
- const latest=await api(rest('connect_v11_config','?select=settings&id=eq.main'));const settings={...(latest[0]?.settings||rows('connect_v11_config')[0]?.settings||{})},hidden={...v146HiddenMap(),...(settings.v146_hidden||{})};
+ const latest=await api(rest('connect_v11_config','?select=settings&id=eq.main'));const settings={...(latest[0]?.settings||rows('connect_v11_config')[0]?.settings||{})},hidden={...(settings.v146_hidden||{})};
  if(restore)delete hidden[key];else{const [type,kind,id,label]=key.split('|');const title=type==='post'?rows('connect_posts').find(x=>x.id===kind)?.title:v11Ref(kind,id)?.title;if(!title)throw Error('Eintrag nicht mehr verfügbar.');hidden[key]=(label?label+' · ':'')+title;}
  settings.v146_hidden=hidden;await saveRow('connect_v11_config','main',{settings});document.getElementById('overlay')?.close();await load();message(restore?'Wieder auf dem Dashboard sichtbar.':'Vom Dashboard entfernt. Original bleibt erhalten.');
 }
