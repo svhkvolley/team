@@ -32,4 +32,11 @@ assert(run("isAdmin=false;db.connect_v9_elections=db.connect_v9_elections.filter
 const badges=run('v159PlayerBadges(db.connect_awards_v7)');
 assert(badges.includes('<details class="v159-player-badge">')&&badges.includes('💰')&&badges.includes('Verliehen für ehrenamtliches Engagement.')&&!badges.includes('portrait'));
 assert(run('v159FameBoard([])').includes('Noch keine Auszeichnungen verliehen.'));
+// Regression: the global modal rule hides native details summaries, so the player-badge exception must win.
+assert.match(html,/\.modal-body details>summary\{display:none\}/);
+assert.match(html,/\.modal-body details\.v159-player-badge>summary\{display:flex\}/);
+assert.match(html,/\.modal-body details\.v159-player-badge\{border:1px solid/);
+const profileCard=run("personOverview(profile('p1'),true)");
+assert(profileCard.includes('Hall of Fame')&&profileCard.includes('Kassenwart des Jahres')&&profileCard.includes('💰'));
+
 console.log('PASS Update 11: annual medal board, filtering, local formatting, live-only elections, eligibility, admin archive and compact player badges.');

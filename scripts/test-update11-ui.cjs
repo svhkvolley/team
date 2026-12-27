@@ -47,6 +47,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  assert(await past.locator('[data-action="v9Winner"]').first().isVisible());
  await pg.evaluate(()=>{isAdmin=false;render();openModal('Test Person',playerDetail(profile('p1')));});
  assert.equal(await pg.locator('.v159-player-badge').count(),2);
+ assert(await pg.locator('.modal-body details.v159-player-badge > summary').first().isVisible(),'Closed badge must remain visible in player modal');
+ assert.equal(await pg.locator('.modal-body details.v159-player-badge > summary').first().evaluate(el=>getComputedStyle(el).display),'flex');
  assert.equal(await pg.locator('.v159-player-badges .portrait').count(),0);
  assert(!(await pg.locator('.v159-badge-detail').first().isVisible()));
  await pg.locator('.v159-player-badge summary').first().click();
