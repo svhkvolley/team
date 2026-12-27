@@ -1,0 +1,15 @@
+name: V12 mobile regression
+on:
+  push:
+    branches: [v12-update-test]
+permissions:
+  contents: read
+jobs:
+  ui-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-v12.mjs
