@@ -1,0 +1,40 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('connect-app.html','utf8');let code=[...html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].at(-1)[1];code=code.replace(/^\(async\(\)=>\{const h=new URLSearchParams\(location.hash.slice\(1\)\).*$/m,'');
+const el={addEventListener(){},querySelector(){return null},querySelectorAll(){return []},classList:{toggle(){},add(){},remove(){}},style:{},contains(){return true},closest(){return null},append(){},innerHTML:'',dataset:{}};
+const document={getElementById(){return el},querySelector(){return null},querySelectorAll(){return []},addEventListener(){},body:el,hidden:false};const store={getItem(){return null},setItem(){},removeItem(){}};const window={addEventListener(){},matchMedia(){return {matches:false,addEventListener(){}}},scrollTo(){}};const loc={href:'https://example.invalid/connect-app.html',search:'',hash:'',pathname:'/connect-app.html',protocol:'https:'};const ctx={document,window,location:loc,history:{},navigator:{},localStorage:store,sessionStorage:store,URL,URLSearchParams,Intl,Date,Map,Set,Promise,console,crypto:globalThis.crypto,setInterval(){},setTimeout(){},clearTimeout(){},CSS:{escape:x=>x},Element:class{},HTMLInputElement:class{},FormData:class{},confirm:()=>true};ctx.globalThis=ctx;vm.createContext(ctx);
+try{vm.runInContext(code,ctx)}catch(e){console.error('BOOT TEST',e);throw e}
+const run=s=>vm.runInContext(s,ctx);
+run(`
+token='fixture';user={id:'u1'};membership={status:'approved'};isAdmin=true;v9ActualAdmin=true;
+const t160={id:'t1',title:'Volleyball Intensiv',starts_at:new Date(Date.now()+86400000).toISOString(),ends_at:new Date(Date.now()+93600000).toISOString(),access_mode:'all',hall_id:'h1',cancelled:false};
+const f160a={id:'f1',training_id:'t1',field_no:1,access_mode:'all',capacity:12,purpose:'Freies Spiel'};
+const f160b={id:'f2',training_id:'t1',field_no:2,access_mode:'closed',capacity:12,block_reason:'Ligaspiel',purpose:'Freies Spiel'};
+const x160={id:'t1',start:t160.starts_at,end:t160.ends_at,title:t160.title,place:'Vogelsang',status:'Anmeldung möglich',canBook:true,finished:false,a:'trainingDetail'};
+db={connect_trainings:[t160],connect_fields:[f160a,f160b],connect_halls:[{id:'h1',name:'Vogelsang'}],field_access:[{field_id:'f1',can_book:false,confirmed:2},{field_id:'f2',can_book:true,confirmed:0}],connect_bookings:[],connect_profiles:[],connect_team_members:[],connect_teams:[],fieldPeople:[],connect_posts:[]};
+`);
+const card=()=>run('v12OriginalTrainingLine(x160)');
+const list=()=>run('v148CompactTraining(t160)');
+const detail=()=>run('v11OriginalTrainingDetail(t160)');
+for(const out of [card(),list()]){assert(out.includes('1 von 2 Spielfeldern verfügbar'));assert(out.includes('Feld 2 gesperrt: Ligaspiel'));assert(out.includes('v160-block-warning'));}
+assert(card().includes('10 freie Plätze')&&!card().includes('22 freie Plätze'));
+assert(detail().includes('1 von 2 Spielfeldern verfügbar')&&detail().includes('v120-court-closed')&&detail().includes('Ligaspiel'));
+assert.equal((detail().match(/class="v120-field-count"/g)||[]).length,1);
+run("isAdmin=false;db.field_access[0].can_book=true");
+assert(card().includes('Feld 1')&&card().includes('10 freie Plätze')&&card().includes('Feld 2 gesperrt: Ligaspiel'));
+assert(list().includes('1 von 2 Spielfeldern verfügbar')&&list().includes('Feld 2 gesperrt: Ligaspiel'));
+assert(detail().includes('data-action="book" data-id="f1"')&&!detail().includes('data-action="book" data-id="f2"'));
+run("db.field_access[0].can_book=false");
+assert(card().includes('Anmeldung derzeit nicht möglich')&&card().includes('1 von 2 Spielfeldern verfügbar'));
+run("f160a.access_mode='closed';f160a.block_reason='Halle belegt';x160.status='Noch nicht freigegeben';x160.canBook=false");
+for(const out of [card(),list(),detail()])assert(out.includes('Keine Spielfelder verfügbar'));
+assert(card().includes('Feld 1 gesperrt: Halle belegt')&&card().includes('Feld 2 gesperrt: Ligaspiel')&&!card().includes('freie Plätze'));
+assert(!detail().includes('data-action="book"')&&!detail().includes('class="v120-field-count"'));
+run("isAdmin=true;f160a.access_mode='all';f160b.access_mode='all';");
+assert(card().includes('2 Spielfelder')&&card().includes('22 freie Plätze')&&!card().includes('v160-block-warning'));
+run("f160b.access_mode='closed';t160.cancelled=true;t160.cancel_reason='Ferien';x160.status='Fällt aus'");
+assert(card().includes('Training fällt aus')&&card().includes('Ferien')&&!card().includes('v160-block-warning'));
+assert(list().includes('Fällt aus')&&!list().includes('v160-block-warning'));
+assert(detail().includes('Training fällt aus')&&!detail().includes('v160-field-availability'));
+run("t160.cancelled=false;f160b.block_reason='<script>Ligaspiel</script>'");
+assert(card().includes('&lt;script&gt;Ligaspiel&lt;/script&gt;')&&!card().includes('<script>Ligaspiel</script>'));
+console.log('PASS Update 12: physical availability in dashboard and training lists, admin capacity, individual lock reasons, all fields blocked, permissions, cancellation, locked court not bookable, escaped reason');
